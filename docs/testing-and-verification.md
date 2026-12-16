@@ -80,10 +80,10 @@ NuciLog.Core.ArchitectureTests/
     <ExcludeFromCodeCoverage>true</ExcludeFromCodeCoverage>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NuciLog.Core\NuciLog.Core.csproj" />
@@ -105,10 +105,10 @@ NuciLog.Core.ArchitectureTests/
     <ExcludeFromCodeCoverage>true</ExcludeFromCodeCoverage>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
     <PackageReference Include="TngTech.ArchUnitNET.NUnit" Version="0.13.5" />
   </ItemGroup>
   <ItemGroup>
@@ -512,7 +512,7 @@ dotnet test NuciLog.Core.slnx
 
 ### CI/CD
 
-The workflow derives the .NET SDK version from the `NuciLog.Core` target framework and runs the same restore, build, and test sequence on Linux, macOS, and Windows.
+The workflow derives the .NET SDK version from the `NuciLog.Core` target framework and runs the same restore, build, and test sequence on Linux and Windows.
 
 ```yaml
 # .github/workflows/dotnet.yml

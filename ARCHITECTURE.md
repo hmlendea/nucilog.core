@@ -253,10 +253,10 @@ The principal dependency rules are:
 | Dependency | Responsibility | Integration Boundary | Architectural Consequence |
 |------------|----------------|----------------------|---------------------------|
 | `.NET 10` | Runtime, compiler target, and base class library. | `net10.0` target framework in the production and test projects. | Consumers require a compatible .NET 10 environment; the package is not multi-targeted. |
-| `Microsoft.SourceLink.GitHub` 11.0.100 | Produces source-linked symbols for package diagnostics. | Production project compilation and packing only. | `PrivateAssets="all"` prevents transitive exposure to consumers; it has no runtime role. |
-| NUnit test toolchain | Discovers and executes unit tests via `Microsoft.NET.Test.Sdk` 18.12.0, NUnit 5.0.0, Moq 4.21.0, and `NUnit3TestAdapter` 6.3.1. | Test project only. | Verification depends upon these package versions but production consumers do not. |
+| `Microsoft.SourceLink.GitHub` 11.0.101 | Produces source-linked symbols for package diagnostics. | Production project compilation and packing only. | `PrivateAssets="all"` prevents transitive exposure to consumers; it has no runtime role. |
+| NUnit test toolchain | Discovers and executes unit tests via `Microsoft.NET.Test.Sdk` 18.13.0, NUnit 5.0.0, Moq 4.21.0, and `NUnit3TestAdapter` 6.4.0. | Test project only. | Verification depends upon these package versions but production consumers do not. |
 
-The test project also references Moq, although the tracked test sources use a concrete `TestLogger` rather than Moq. The previously reported `NU1902` advisory for the transitive build dependency `Microsoft.Build.Tasks.Git` is resolved by the `Microsoft.SourceLink.GitHub` 11.0.100 upgrade, and a current restore reports no vulnerable packages.
+The test project also references Moq, although the tracked test sources use a concrete `TestLogger` rather than Moq. The previously reported `NU1902` advisory for the transitive build dependency `Microsoft.Build.Tasks.Git` is resolved by the `Microsoft.SourceLink.GitHub` 11.0.101 upgrade, and a current restore reports no vulnerable packages.
 
 ## 🚀 Deployment and Operations
 
@@ -269,7 +269,7 @@ NuciLog.Core is deployed as an in-process class library rather than an independe
 | Scaling | No global coordinator or shared persistent resource exists. | Scaling follows host instances, subject to each sink's own synchronisation and destination capacity. |
 | I/O | The base library performs none; `NullLogger` discards and custom subclasses select destinations. | Filesystem, network, credentials, retries, and disposal remain external responsibilities. |
 | Packaging | Version 3.0.0, `net10.0`, NuGet metadata, Source Link, and symbol package configuration reside in the production project. | Target-framework or public-contract changes affect package compatibility. |
-| Continuous integration | The GitHub Actions workflow restores, compiles, and tests on Ubuntu, macOS, and Windows for `master` pushes and pull requests, deriving the .NET SDK version from the `NuciLog.Core` target framework. | CI verifies three operating systems and performs no package publication. |
+| Continuous integration | The GitHub Actions workflow restores, compiles, and tests on Ubuntu and Windows for `master` pushes and pull requests, deriving the .NET SDK version from the `NuciLog.Core` target framework. | CI verifies three operating systems and performs no package publication. |
 | Security scanning | The GitHub Actions Security workflow checks for vulnerable packages with `dotnet list package --vulnerable --include-transitive` and runs CodeQL analysis for C# on `master` pushes, pull requests, and a weekly schedule. | Findings appear in GitHub Code Scanning; dependency vulnerabilities fail the workflow when known advisories exist. |
 
 ## 🛡️ Compatibility Contracts
@@ -296,7 +296,7 @@ Current verification gaps are:
 - No test compares the complete `ILogger` and `Logger` overload surfaces.
 - No test exercises a populated stack trace, delayed formatter invocation, concurrent source-context mutation, or a real destination adapter.
 - No benchmark or capacity test establishes allocation, detail-count, or record-length limits.
-- CI verifies Linux, macOS, and Windows and does not pack or publish the package.
+- CI verifies Linux and Windows and does not pack or publish the package.
 
 Execute the principal automated verification with:
 
