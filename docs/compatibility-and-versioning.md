@@ -242,7 +242,7 @@ NuciLog.Core.1.0.0.snupkg
 
 Enabled via:
 ```xml
-<PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100" PrivateAssets="All" />
+<PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
 ```
 
 **Effect:** Debugger steps into library source from GitHub.
@@ -261,12 +261,12 @@ Enabled via:
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `Microsoft.CodeAnalysis.CSharp` | 5.9.0 | Roslyn source analysis for architecture tests |
-| `Microsoft.NET.Test.Sdk` | 18.12.0 | Test runner |
-| `Microsoft.SourceLink.GitHub` | 11.0.100 | Source Link |
+| `Microsoft.CodeAnalysis.CSharp` | 5.13.0 | Roslyn source analysis for architecture tests |
+| `Microsoft.NET.Test.Sdk` | 18.13.0 | Test runner |
+| `Microsoft.SourceLink.GitHub` | 11.0.101 | Source Link |
 | `Moq` | 4.21.0 | Unit-test mocking support |
 | `NUnit` | 5.0.0 | Test framework |
-| `NUnit3TestAdapter` | 6.3.1 | VS Test integration |
+| `NUnit3TestAdapter` | 6.4.0 | VS Test integration |
 | `TngTech.ArchUnitNET.NUnit` | 0.13.5 | Compiled dependency and fitness rules |
 
 ### Dependency Policy
