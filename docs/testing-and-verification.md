@@ -512,10 +512,12 @@ dotnet test NuciLog.Core.slnx
 
 ### CI/CD
 
+The workflow derives the .NET SDK version from the `NuciLog.Core` target framework and runs the same restore, build, and test sequence on Linux, macOS, and Windows.
+
 ```yaml
 # .github/workflows/dotnet.yml
 - name: Test
-  run: dotnet test NuciLog.Core.UnitTests/NuciLog.Core.UnitTests.csproj --configuration Release --no-build
+  run: dotnet test --no-build --verbosity normal
 ```
 
 ---
