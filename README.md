@@ -354,7 +354,7 @@ The repository automates build verification, security scanning, and release publ
 
 | Workflow | File | Purpose |
 |----------|------|---------|
-| Build | [.github/workflows/dotnet.yml](.github/workflows/dotnet.yml) | Restores, builds, and tests the solution with the .NET 10 SDK on `master` pushes and pull requests. |
+| Build | [.github/workflows/dotnet.yml](.github/workflows/dotnet.yml) | Restores, builds, and tests the solution on Linux, macOS, and Windows, deriving the .NET SDK version from the `NuciLog.Core` target framework, on `master` pushes and pull requests. |
 | Security | [.github/workflows/security.yml](.github/workflows/security.yml) | Checks for vulnerable packages, runs CodeQL analysis for C#, and uploads the results to GitHub Code Scanning on `master` pushes, pull requests, and a weekly schedule. |
 | GitHub Release | [.github/workflows/github-release.yml](.github/workflows/github-release.yml) | Produces the release assets when a GitHub release is published. |
 | NuGet.org Release | [.github/workflows/nuget-release.yml](.github/workflows/nuget-release.yml) | Packs and publishes the `NuciLog.Core` package to NuGet.org when a GitHub release is published. |

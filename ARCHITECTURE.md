@@ -269,7 +269,7 @@ NuciLog.Core is deployed as an in-process class library rather than an independe
 | Scaling | No global coordinator or shared persistent resource exists. | Scaling follows host instances, subject to each sink's own synchronisation and destination capacity. |
 | I/O | The base library performs none; `NullLogger` discards and custom subclasses select destinations. | Filesystem, network, credentials, retries, and disposal remain external responsibilities. |
 | Packaging | Version 3.0.0, `net10.0`, NuGet metadata, Source Link, and symbol package configuration reside in the production project. | Target-framework or public-contract changes affect package compatibility. |
-| Continuous integration | The GitHub Actions workflow restores, compiles, and tests on Ubuntu with .NET 10 for `master` pushes and pull requests. | CI verifies one operating system and performs no package publication. |
+| Continuous integration | The GitHub Actions workflow restores, compiles, and tests on Ubuntu, macOS, and Windows for `master` pushes and pull requests, deriving the .NET SDK version from the `NuciLog.Core` target framework. | CI verifies three operating systems and performs no package publication. |
 | Security scanning | The GitHub Actions Security workflow checks for vulnerable packages with `dotnet list package --vulnerable --include-transitive` and runs CodeQL analysis for C# on `master` pushes, pull requests, and a weekly schedule. | Findings appear in GitHub Code Scanning; dependency vulnerabilities fail the workflow when known advisories exist. |
 
 ## 🛡️ Compatibility Contracts
@@ -296,7 +296,7 @@ Current verification gaps are:
 - No test compares the complete `ILogger` and `Logger` overload surfaces.
 - No test exercises a populated stack trace, delayed formatter invocation, concurrent source-context mutation, or a real destination adapter.
 - No benchmark or capacity test establishes allocation, detail-count, or record-length limits.
-- CI verifies Ubuntu only and does not pack or publish the package.
+- CI verifies Linux, macOS, and Windows and does not pack or publish the package.
 
 Execute the principal automated verification with:
 
