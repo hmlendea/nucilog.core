@@ -373,7 +373,7 @@ enum LogLevel { Fatal = 0, Error = 1, Warn = 2, Info = 3, Debug = 4, Verbose = 5
 
 ### FormattingConventionTests.cs
 
-**Purpose:** Verify whitespace, line endings, blank lines, indentation multiples, using-group alphabetisation, attribute placement, and byte-order-mark absence.
+**Purpose:** Verify whitespace, final line feeds, blank lines, indentation multiples, using-group alphabetisation, attribute placement, and byte-order-mark absence.
 
 ### NamespaceAndUsingConventionTests.cs
 

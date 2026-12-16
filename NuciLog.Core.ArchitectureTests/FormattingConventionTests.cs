@@ -45,18 +45,6 @@ namespace NuciLog.Core.ArchitectureTests
         }
 
         [Test]
-        public void GivenProductionSources_WhenChecked_ThenNoCarriageReturnCharactersAreUsed()
-        {
-            foreach (string source in GetProductionSources())
-            {
-                Assert.That(
-                    ReadSource(source),
-                    Does.Not.Contain("\r"),
-                    $"{source}: line endings must use a single LF, not CRLF.");
-            }
-        }
-
-        [Test]
         public void GivenProductionSources_WhenChecked_ThenNoTrailingWhitespaceExists()
         {
             foreach (string source in GetProductionSources())

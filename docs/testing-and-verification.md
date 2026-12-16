@@ -169,7 +169,7 @@ The `NuciLog.Core.ArchitectureTests` project holds the fitness rules. Compiled d
 | `SourceFileConventionTests.cs` | One matching type per file, block namespaces, parameter limits, no `ref`/`out` or optional parameters |
 | `ArchitectureTestSourceConventionTests.cs` | Architecture-test source, signature, selector, description, and Rule fixtures |
 | `CodingConventionTests.cs` | Explicit types, no ternaries, `??`, tuples, regions, `const`, records, `init`, or inline fully qualified types |
-| `FormattingConventionTests.cs` | Whitespace, line endings, indentation, using-group ordering, attribute placement |
+| `FormattingConventionTests.cs` | Whitespace, final line feeds, indentation, using-group ordering, attribute placement |
 | `IndentationConventionTests.cs` | Opening braces on their own line, braced `else` clauses, continuation operators at line end, one statement per line, continuation indentation |
 | `NamespaceAndUsingConventionTests.cs` | Usings outside the namespace, group ordering, namespace rules |
 | `NamingConventionTests.cs` | Aliases, PascalCase, member casing, private-field casing, interface prefix, boolean names |
